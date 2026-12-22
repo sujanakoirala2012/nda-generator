@@ -19,14 +19,7 @@ It is plain HTML, CSS and JavaScript. There is no build step, no server code and
 - **Output.** Copy, download as .DOC or .TXT, or print.
 
 ## Run it
-
-Open `index.html` in a browser. Or serve the folder:
-
-```powershell
-python -m http.server 8770 --bind 127.0.0.1
-```
-
-Then visit `http://localhost:8770/`.
+https://sujanakoirala2012.github.io/nda-generator/
 
 ## Files
 
@@ -38,9 +31,6 @@ Then visit `http://localhost:8770/`.
 | `clause-library.md` | The clause bank in readable form, with an intent line for each clause |
 | `samples/` | Static example outputs from an earlier version |
 
-## Clause wording
-
-Every clause was written from scratch in plain English. No clause was copied from a published template, and no personal or client details are in the library. Two clauses (personal data and non-solicitation) are new and have no source template.
 
 ## Generated copies
 
@@ -54,7 +44,7 @@ Every generated copy carries a small footer line crediting the generator. In the
 
 ## Credits
 
-Conceived by Sujana Koirala. Built together with Claude (Anthropic).
+Conceived by Sujana Koirala. Built with Claude (Anthropic).
 
 ## Licence
 
