@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDA Playbook Generator</title>
+<meta name="description" content="Answer a few questions and get a draft mutual or one-way NDA, with a reason for every clause and a playbook for the numbers.">
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2430;--mute:#5b6676;--line:#d9dee6;--brand:#1f5eff;--brand-ink:#fff;--ok:#157347;--warn:#a15c00;--warn-bg:#fff4e0;--info-bg:#eaf1ff;--blank:#fff1a8;--blank-ink:#4a3b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--panel:#181e27;--ink:#e8edf4;--mute:#9aa6b6;--line:#2b3442;--brand:#6b9bff;--brand-ink:#0b1020;--ok:#5fd08f;--warn:#ffb454;--warn-bg:#2d2412;--info-bg:#18253f;--blank:#5a4a00;--blank-ink:#fff3b0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1280px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--mute);margin:0;max-width:60rem}
+.layout{display:grid;gap:16px;padding:16px;max-width:1280px;margin:0 auto}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(380px,460px) 1fr;align-items:start}.out{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}.out .pane{overflow:auto}}
+fieldset{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px 14px;margin:0 0 14px}
+legend{font-weight:700;padding:0 6px}
+label{display:block;margin:8px 0 2px;font-size:.92rem;font-weight:600}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row label.inline{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin:4px 0}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.hint{color:var(--mute);font-size:.85rem;margin:2px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.sugg{background:var(--info-bg);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.92rem}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.term{border-top:1px solid var(--line);padding:10px 0}
+.term:first-of-type{border-top:0}
+.term .t{font-weight:600}
+.term .ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.term input[type=number]{width:90px}
+.err{color:#b3261e;font-size:.85rem;margin-top:2px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--line)}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:0}
+.tabs button[aria-selected=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.pane{padding:14px 18px}
+.doc h2{font-size:1.15rem;text-align:center;margin:6px 0 2px}
+.doc .note{text-align:center;color:var(--mute);font-size:.8rem;margin:0 0 12px}
+.doc h3{font-size:1rem;margin:16px 0 4px}
+.doc p{margin:6px 0}
+.doc p.li{margin-left:1.6rem}
+.doc .sig{margin-top:14px;font-weight:700}
+.doc p.wm{margin-top:28px;padding-top:8px;border-top:1px solid var(--line);text-align:center;font-size:.72rem;color:var(--mute)}
+mark.blank{background:var(--blank);color:var(--blank-ink);border-radius:3px;padding:0 2px}
+.flag{border-left:4px solid var(--brand);background:var(--info-bg);padding:8px 12px;margin:8px 0;border-radius:0 8px 8px 0;font-size:.93rem}
+.flag.warn{border-color:var(--warn);background:var(--warn-bg)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.why h3{margin:14px 0 2px}
+.why .i{color:var(--mute);margin:0}
+.why .r{margin:2px 0 0;font-size:.9rem}
+footer{max-width:1280px;margin:0 auto;padding:8px 16px 28px;color:var(--mute);font-size:.85rem}
+@media print{#outBanner,#existingBanner{display:none!important}.doc p.wm{position:fixed;bottom:0;left:0;right:0;margin:0;border:0;color:#555;background:#fff}body{background:#fff;color:#000}header,form,.bar,.tabs,footer,#paneWhy,#paneFlags{display:none!important}.layout{display:block;padding:0}.out{border:0;position:static;max-height:none}mark.blank{background:none;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <h1>NDA Playbook Generator</h1>
+  <p class="sub">Answer a few questions. You get a draft mutual or one-way NDA, a reason for every clause, and a playbook for each number. Every number has a default you can accept or change. Nothing leaves your browser.</p>
+</header>
+<div class="layout">
+<form id="intake" autocomplete="off" onsubmit="return false">
+
+<fieldset><legend>1. You</legend>
+  <div class="row" role="radiogroup" aria-label="You are">
+    <label class="inline"><input type="radio" name="meType" value="entity" checked> A company or other entity</label>
+    <label class="inline"><input type="radio" name="meType" value="individual"> An individual</label>
+  </div>
+  <div class="two">
+    <div><label for="meCc">Where are you based?</label><select id="meCc"></select></div>
+    <div id="meCnWrap" hidden><label for="meCn">Country name</label><input type="text" id="meCn" placeholder="e.g. Ireland"></div>
+  </div>
+  <label for="meName">Full legal name</label><input type="text" id="meName">
+  <label for="meAddr">Address</label><input type="text" id="meAddr">
+  <div id="meEntWrap"><label for="meEnt">Entity type</label><input type="text" id="meEnt" placeholder="e.g. private limited company"></div>
+  <div class="two">
+    <div><label for="meSigner">Who signs? (optional)</label><input type="text" id="meSigner"></div>
+    <div><label for="meTitle">Their title (optional)</label><input type="text" id="meTitle"></div>
+  </div>
+</fieldset>
+
+<fieldset><legend>2. The other party</legend>
+  <div class="row" role="radiogroup" aria-label="The other party is">
+    <label class="inline"><input type="radio" name="thType" value="entity" checked> A company or other entity</label>
+    <label class="inline"><input type="radio" name="thType" value="individual"> An individual</label>
+  </div>
+  <div class="two">
+    <div><label for="thCc">Where are they based?</label><select id="thCc"></select></div>
+    <div id="thCnWrap" hidden><label for="thCn">Country name</label><input type="text" id="thCn" placeholder="e.g. Ireland"></div>
+  </div>
+  <label for="thName">Full legal name</label><input type="text" id="thName">
+  <label for="thAddr">Address</label><input type="text" id="thAddr">
+  <div id="thEntWrap"><label for="thEnt">Entity type</label><input type="text" id="thEnt" placeholder="e.g. limited liability company"></div>
+  <div class="two">
+    <div><label for="thSigner">Who signs? (optional)</label><input type="text" id="thSigner"></div>
+    <div><label for="thTitle">Their title (optional)</label><input type="text" id="thTitle"></div>
+  </div>
+</fieldset>
+
+<fieldset><legend>3. The deal</legend>
+  <label>Which party is sharing confidential information?</label>
+  <div class="row" role="radiogroup" aria-label="Which party shares">
+    <label class="inline"><input type="radio" name="share" value="me" checked> Only me (I am Party A, the Discloser)</label>
+    <label class="inline"><input type="radio" name="share" value="them"> Only them (they are Party A, the Discloser)</label>
+    <label class="inline"><input type="radio" name="share" value="both"> Both of us (mutual NDA)</label>
+  </div>
+  <p class="hint" id="modeHint"></p>
+  <label for="stage">What stage are you at?</label>
+  <select id="stage">
+    <option value="explore">Exploring, first conversations</option>
+    <option value="dd">Due diligence</option>
+    <option value="negotiate">Negotiating terms</option>
+    <option value="existing">Already working together</option>
+  </select>
+  <div class="flag warn" id="existingBanner" hidden role="status"></div>
+  <label class="inline"><input type="checkbox" id="already"> We have already started sharing information</label>
+  <label for="purpose">Purpose: finish the sentence "so that they can ..."</label>
+  <textarea id="purpose" placeholder=""></textarea>
+  <p class="hint">Leave blank to use the wording that matches your stage.</p>
+  <label>Will personal data be shared?</label>
+  <div class="row" role="radiogroup" aria-label="Personal data">
+    <label class="inline"><input type="radio" name="data" value="none" checked> No</label>
+    <label class="inline"><input type="radio" name="data" value="me"> I share it</label>
+    <label class="inline"><input type="radio" name="data" value="them"> They share it</label>
+    <label class="inline"><input type="radio" name="data" value="both"> Both</label>
+  </div>
+  <label>Do they work in the same sector as you?</label>
+  <div class="row" role="radiogroup" aria-label="Same sector">
+    <label class="inline"><input type="radio" name="sector" value="no" checked> No</label>
+    <label class="inline"><input type="radio" name="sector" value="yes"> Yes</label>
+  </div>
+  <p class="hint">Yes adds a non-solicitation clause for staff and clients. You can switch it off below.</p>
+</fieldset>
+
+<fieldset><legend>4. Law and courts</legend>
+  <div class="sugg" id="sugg" aria-live="polite"></div>
+  <div id="stratWrap" class="row" role="radiogroup" aria-label="Cross-border approach" hidden>
+    <label class="inline"><input type="radio" name="strategy" value="home" checked> A: push my home country</label>
+    <label class="inline"><input type="radio" name="strategy" value="neutral"> B: neutral arbitration</label>
+  </div>
+  <button type="button" id="useSugg">Use the suggestion</button>
+  <label for="lawSel">Governing law</label>
+  <select id="lawSel"></select>
+  <div id="lawCustomWrap" hidden><label for="lawCustom">Type the governing law</label><input type="text" id="lawCustom" placeholder="e.g. the State of Texas"></div>
+  <label for="forum">How are disputes resolved?</label>
+  <select id="forum">
+    <option value="EXCL">Courts, exclusive</option>
+    <option value="NONEXCL">Courts, non-exclusive</option>
+    <option value="ARB">Arbitration</option>
+  </select>
+  <div class="two">
+    <div><label for="courtName" id="courtNameLbl">Court (you type it)</label><input type="text" id="courtName" placeholder="e.g. High Court"></div>
+    <div><label for="courtLoc" id="courtLocLbl">Location of the court</label><input type="text" id="courtLoc" placeholder="e.g. Kathmandu"></div>
+  </div>
+  <div id="arbWrap" hidden><label for="arbRules">Arbitration rules</label><input type="text" id="arbRules" placeholder="e.g. the SIAC Rules"></div>
+</fieldset>
+
+<fieldset><legend>5. Numbers: use the default or set your own</legend>
+  <div id="terms"></div>
+</fieldset>
+
+<fieldset><legend>6. Optional clauses</legend>
+  <div id="opts"></div>
+</fieldset>
+
+<fieldset><legend>7. Date</legend>
+  <label for="effDate">Effective date</label><input type="date" id="effDate">
+  <p class="hint">Leave blank to keep a blank in the draft.</p>
+  <p><button type="button" id="resetAll">Start again</button></p>
+</fieldset>
+</form>
+
+<section class="out" aria-label="Output">
+  <div class="bar">
+    <button type="button" class="primary" id="bCopy">Copy text</button>
+    <button type="button" id="bDoc">Download .DOC</button>
+    <button type="button" id="bTxt">Download .TXT</button>
+    <button type="button" id="bPrint">Print</button>
+    <span class="hint" id="status" role="status"></span>
+  </div>
+  <div class="flag warn" id="outBanner" hidden role="status" style="margin:8px 12px"></div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabDoc" aria-selected="true" aria-controls="paneDoc">Agreement</button>
+    <button type="button" role="tab" id="tabWhy" aria-selected="false" aria-controls="paneWhy">Why these clauses</button>
+    <button type="button" role="tab" id="tabFlags" aria-selected="false" aria-controls="paneFlags">Flags and playbook</button>
+  </div>
+  <div class="pane doc" id="paneDoc" role="tabpanel"></div>
+  <div class="pane why" id="paneWhy" role="tabpanel" hidden></div>
+  <div class="pane" id="paneFlags" role="tabpanel" hidden></div>
+</section>
+</div>
+<footer>A drafting aid, not legal advice. Clause wording was written from scratch. Check the result against the law that applies before anyone signs.</footer>
+
+<script src="clauses.js"></script>
+<script src="nda.js"></script>
+</body>
+</html>
